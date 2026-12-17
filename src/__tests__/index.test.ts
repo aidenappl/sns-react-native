@@ -119,6 +119,10 @@ describe('login', () => {
     await expect(SNS.login('user-42', async () => jwt({sub: 'user-7'}))).rejects.toMatchObject({
       code: 'ERR_SNS_IDENTITY_MISMATCH',
     });
+    // A sub that isn't a string never matches, even when it prints the same.
+    await expect(SNS.login('42', async () => jwt({sub: 42}))).rejects.toMatchObject({
+      code: 'ERR_SNS_IDENTITY_MISMATCH',
+    });
     await expect(SNS.login('user-42', async () => 'not-a-jwt')).rejects.toMatchObject({
       code: 'ERR_SNS_IDENTITY_MISMATCH',
     });
