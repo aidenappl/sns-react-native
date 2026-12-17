@@ -1,0 +1,13 @@
+{
+  "name": "sns-react-native-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A minimal app and notification service extension using sns-react-native (SNS is sns.appleby.cloud; not AWS SNS). Its dependencies resolve from the repo root's node_modules: run npm ci there, not here.",
+  "scripts": {
+    "pods": "cd ios && RCT_USE_RN_DEP=1 RCT_USE_PREBUILT_RNCORE=1 pod install"
+  },
+  "dependencies": {
+    "react": "19.2.9",
+    "react-native": "0.83.10"
+  }
+}

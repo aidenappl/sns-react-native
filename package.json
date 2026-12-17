@@ -32,13 +32,17 @@
   "scripts": {
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit && jest"
+    "codegen": "node node_modules/react-native/scripts/generate-codegen-artifacts.js -p . -o \"${TMPDIR:-/tmp}/sns-rn-codegen\" -t ios",
+    "ios:check": "scripts/ios-check.sh"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": ">=0.80.0"
   },
   "devDependencies": {
+    "@react-native-community/cli": "20.0.2",
+    "@react-native-community/cli-platform-android": "20.0.2",
+    "@react-native-community/cli-platform-ios": "20.0.2",
     "@react-native/babel-preset": "0.83.10",
     "@react-native/typescript-config": "0.83.10",
     "@types/jest": "29.5.14",

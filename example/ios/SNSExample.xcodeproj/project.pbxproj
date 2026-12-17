@@ -1,0 +1,660 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5325446AE52B6853876A9043 /* Pods_SNSExampleNotificationService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */; };
+		55FDA082643EE18F0597F66B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4953013557C8AA49C6A2007D /* Foundation.framework */; };
+		67F80CB9DCB7395E3E5D6841 /* SNSExampleNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		99A8CD0E7E608C237469FDE5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C46A2263E8F473B81F35A68 /* AppDelegate.swift */; };
+		A8AE8C96DAFA2BB8E49C5B09 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA0C5E3EC1F2C19E456DA90 /* NotificationService.swift */; };
+		C93D83F9E15896E5FF0451D0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4953013557C8AA49C6A2007D /* Foundation.framework */; };
+		F670589AD80DD48513B66BCF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AD83383FB483C0D2FADF3AB1 /* PrivacyInfo.xcprivacy */; };
+		F74B0CB976F11FC77E80129E /* Pods_SNSExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8A4D83A4A5986B319A1EB0D5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 19FA66DDCB56F9C84AC9F111 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 045B6064E34AB2E6B5CA16D3;
+			remoteInfo = SNSExampleNotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2A97003F77444C93D1BB889A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				67F80CB9DCB7395E3E5D6841 /* SNSExampleNotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0ACCFDD935CDB7A4F44ADE0E /* Pods-SNSExampleNotificationService.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExampleNotificationService.release.xcconfig"; path = "Target Support Files/Pods-SNSExampleNotificationService/Pods-SNSExampleNotificationService.release.xcconfig"; sourceTree = "<group>"; };
+		1C46A2263E8F473B81F35A68 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3BA0C5E3EC1F2C19E456DA90 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		4953013557C8AA49C6A2007D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		50AEAEAC65AFD61742227BA9 /* SNSExample.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SNSExample.entitlements; sourceTree = "<group>"; };
+		55964A531081B5A007470833 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		635A515FD3D90D545C943CC7 /* Pods-SNSExampleNotificationService.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExampleNotificationService.debug.xcconfig"; path = "Target Support Files/Pods-SNSExampleNotificationService/Pods-SNSExampleNotificationService.debug.xcconfig"; sourceTree = "<group>"; };
+		7461634F5D67DB9D736208F1 /* Pods-SNSExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExample.release.xcconfig"; path = "Target Support Files/Pods-SNSExample/Pods-SNSExample.release.xcconfig"; sourceTree = "<group>"; };
+		789077BF3B285BECEF8B94B4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SNSExample.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4ACD38E78F56AFABE77FCB7 /* Pods-SNSExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExample.debug.xcconfig"; path = "Target Support Files/Pods-SNSExample/Pods-SNSExample.debug.xcconfig"; sourceTree = "<group>"; };
+		AD83383FB483C0D2FADF3AB1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = ../PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BBAF580D83CC7EA5BCF872EA /* SNSExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SNSExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SNSExampleNotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SNSExampleNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7F951B99EA3C4F8E5907694 /* SNSExampleNotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SNSExampleNotificationService.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		08A9FF99F599E143ADEC2DEA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55FDA082643EE18F0597F66B /* Foundation.framework in Frameworks */,
+				5325446AE52B6853876A9043 /* Pods_SNSExampleNotificationService.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		574559D058A338683FC863C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C93D83F9E15896E5FF0451D0 /* Foundation.framework in Frameworks */,
+				F74B0CB976F11FC77E80129E /* Pods_SNSExample.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01FB7E6AC5B2CF47D8B420D9 = {
+			isa = PBXGroup;
+			children = (
+				8028FA1F87336FBBD1BDB5A7 /* Products */,
+				798BCC2F869EA30BFDFF551F /* Frameworks */,
+				4454346D6CC6A36FE3428E6C /* SNSExample */,
+				30D0E9B97FB2A6965434F7AD /* SNSExampleNotificationService */,
+				9680ADCF694F9F030302D589 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		30D0E9B97FB2A6965434F7AD /* SNSExampleNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				789077BF3B285BECEF8B94B4 /* Info.plist */,
+				3BA0C5E3EC1F2C19E456DA90 /* NotificationService.swift */,
+				E7F951B99EA3C4F8E5907694 /* SNSExampleNotificationService.entitlements */,
+			);
+			name = SNSExampleNotificationService;
+			path = SNSExampleNotificationService;
+			sourceTree = "<group>";
+		};
+		4454346D6CC6A36FE3428E6C /* SNSExample */ = {
+			isa = PBXGroup;
+			children = (
+				1C46A2263E8F473B81F35A68 /* AppDelegate.swift */,
+				55964A531081B5A007470833 /* Info.plist */,
+				50AEAEAC65AFD61742227BA9 /* SNSExample.entitlements */,
+				AD83383FB483C0D2FADF3AB1 /* PrivacyInfo.xcprivacy */,
+			);
+			name = SNSExample;
+			path = SNSExample;
+			sourceTree = "<group>";
+		};
+		798BCC2F869EA30BFDFF551F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C122F5ACE51109F47AD6EC41 /* iOS */,
+				A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */,
+				CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8028FA1F87336FBBD1BDB5A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BBAF580D83CC7EA5BCF872EA /* SNSExample.app */,
+				E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9680ADCF694F9F030302D589 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				7461634F5D67DB9D736208F1 /* Pods-SNSExample.release.xcconfig */,
+				A4ACD38E78F56AFABE77FCB7 /* Pods-SNSExample.debug.xcconfig */,
+				0ACCFDD935CDB7A4F44ADE0E /* Pods-SNSExampleNotificationService.release.xcconfig */,
+				635A515FD3D90D545C943CC7 /* Pods-SNSExampleNotificationService.debug.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		C122F5ACE51109F47AD6EC41 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4953013557C8AA49C6A2007D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		045B6064E34AB2E6B5CA16D3 /* SNSExampleNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 470AB233F2F1251273BFC628 /* Build configuration list for PBXNativeTarget "SNSExampleNotificationService" */;
+			buildPhases = (
+				F46C4A37D1440F893023158C /* [CP] Check Pods Manifest.lock */,
+				2DFD8D7A8F11A11B9B185F61 /* Sources */,
+				08A9FF99F599E143ADEC2DEA /* Frameworks */,
+				C42CEE52B16F33047849E64C /* Resources */,
+				A6DE493DEE15D59A7FF52756 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SNSExampleNotificationService;
+			productName = SNSExampleNotificationService;
+			productReference = E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CE3D792E41D0E8B234644FCB /* SNSExample */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99DF669F6D7DE0BC72A05D49 /* Build configuration list for PBXNativeTarget "SNSExample" */;
+			buildPhases = (
+				B3EA148365EC6441387A87A6 /* [CP] Check Pods Manifest.lock */,
+				90DD6436686B1D7A253C06F4 /* Sources */,
+				574559D058A338683FC863C5 /* Frameworks */,
+				F3F0F29F13BD14126F02DBA4 /* Resources */,
+				2A97003F77444C93D1BB889A /* Embed Foundation Extensions */,
+				7AE69908C58D6C842663204C /* [CP] Embed Pods Frameworks */,
+				7841254BAB30D4896997CD16 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B756E1D36FF3A8BC4075A649 /* PBXTargetDependency */,
+			);
+			name = SNSExample;
+			productName = SNSExample;
+			productReference = BBAF580D83CC7EA5BCF872EA /* SNSExample.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		19FA66DDCB56F9C84AC9F111 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A58F635EEDA208D20EC902AC /* Build configuration list for PBXProject "SNSExample" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 01FB7E6AC5B2CF47D8B420D9;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8028FA1F87336FBBD1BDB5A7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CE3D792E41D0E8B234644FCB /* SNSExample */,
+				045B6064E34AB2E6B5CA16D3 /* SNSExampleNotificationService */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C42CEE52B16F33047849E64C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3F0F29F13BD14126F02DBA4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F670589AD80DD48513B66BCF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7841254BAB30D4896997CD16 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-SNSExample/Pods-SNSExample-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SNS/SNS_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SwiftProtobuf/SwiftProtobuf.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/React-Core_privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/React-cxxreact/React-cxxreact_privacy.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SNS_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SwiftProtobuf.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-Core_privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-cxxreact_privacy.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SNSExample/Pods-SNSExample-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7AE69908C58D6C842663204C /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-SNSExample/Pods-SNSExample-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermesvm.framework/hermesvm",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/React.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ReactNativeDependencies.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermesvm.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SNSExample/Pods-SNSExample-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A6DE493DEE15D59A7FF52756 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-SNSExampleNotificationService/Pods-SNSExampleNotificationService-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SNS/SNS_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SwiftProtobuf/SwiftProtobuf.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SNS_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SwiftProtobuf.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SNSExampleNotificationService/Pods-SNSExampleNotificationService-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B3EA148365EC6441387A87A6 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SNSExample-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F46C4A37D1440F893023158C /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SNSExampleNotificationService-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2DFD8D7A8F11A11B9B185F61 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8AE8C96DAFA2BB8E49C5B09 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90DD6436686B1D7A253C06F4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99A8CD0E7E608C237469FDE5 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B756E1D36FF3A8BC4075A649 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SNSExampleNotificationService;
+			target = 045B6064E34AB2E6B5CA16D3 /* SNSExampleNotificationService */;
+			targetProxy = 8A4D83A4A5986B319A1EB0D5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A69EEB082874244F5D95AAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+				);
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CPLUSPLUSFLAGS = "$(inherited)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../../node_modules/react-native";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				USE_HERMES = true;
+			};
+			name = Release;
+		};
+		5406FB2BFBCE98AB422E57B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 635A515FD3D90D545C943CC7 /* Pods-SNSExampleNotificationService.debug.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SNSExampleNotificationService/SNSExampleNotificationService.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SNSExampleNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				PRODUCT_BUNDLE_IDENTIFIER = cloud.appleby.sns.example.NotificationService;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7083660FF4D79186385E54CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4ACD38E78F56AFABE77FCB7 /* Pods-SNSExample.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SNSExample/SNSExample.entitlements;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SNSExample/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cloud.appleby.sns.example;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		70FF49D9DF77C6CCC603106F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0ACCFDD935CDB7A4F44ADE0E /* Pods-SNSExampleNotificationService.release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SNSExampleNotificationService/SNSExampleNotificationService.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SNSExampleNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				PRODUCT_BUNDLE_IDENTIFIER = cloud.appleby.sns.example.NotificationService;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CC7583C71D7365F62B9E9C4E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CPLUSPLUSFLAGS = "$(inherited)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../../node_modules/react-native";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				USE_HERMES = true;
+			};
+			name = Debug;
+		};
+		FDC388189B40475403DBBC81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7461634F5D67DB9D736208F1 /* Pods-SNSExample.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SNSExample/SNSExample.entitlements;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SNSExample/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cloud.appleby.sns.example;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		470AB233F2F1251273BFC628 /* Build configuration list for PBXNativeTarget "SNSExampleNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70FF49D9DF77C6CCC603106F /* Release */,
+				5406FB2BFBCE98AB422E57B4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		99DF669F6D7DE0BC72A05D49 /* Build configuration list for PBXNativeTarget "SNSExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FDC388189B40475403DBBC81 /* Release */,
+				7083660FF4D79186385E54CC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A58F635EEDA208D20EC902AC /* Build configuration list for PBXProject "SNSExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC7583C71D7365F62B9E9C4E /* Debug */,
+				1A69EEB082874244F5D95AAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 19FA66DDCB56F9C84AC9F111 /* Project object */;
+}

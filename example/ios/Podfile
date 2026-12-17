@@ -1,0 +1,50 @@
+# The example app and its notification service extension. SNS is
+# sns.appleby.cloud; not AWS SNS. Install with `npm run pods` (from example/),
+# which uses React Native's prebuilt core.
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, '15.1'
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+# sns-swift and Connect-Swift come from git: neither is on CocoaPods trunk at
+# the versions SNS needs (sns-react-native's README, "iOS setup"). Declared
+# here, outside the targets, they serve both.
+pod 'SNS', :git => 'https://github.com/aidenappl/sns-swift.git', :commit => '1db50af6400438e33cc60af0a112d22f072bdccb'
+pod 'Connect-Swift', :git => 'https://github.com/connectrpc/connect-swift.git', :tag => '1.2.3'
+
+target 'SNSExample' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer, config[:reactNativePath], :mac_catalyst_enabled => false)
+
+    # Xcode 27 builds nothing below iOS 15 (Connect-Swift says 12,
+    # SwiftProtobuf 11): raise every pod to the app's 15.1.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current.nil? || current.to_f < 15.1
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+    end
+  end
+end
+
+# The extension gets SNS from the pods above.
+target 'SNSExampleNotificationService' do
+end

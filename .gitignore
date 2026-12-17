@@ -15,3 +15,5 @@ xcuserdata/
 example/ios/Pods/
 example/ios/build/
 example/vendor/
+example/ios/Podfile.lock
+example/ios/.xcode.env.local
