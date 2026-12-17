@@ -156,6 +156,13 @@ describe('login', () => {
     expect(mockNative.identify).toHaveBeenCalledTimes(2);
   });
 
+  it('reads only a string sub', () => {
+    expect(SNS.jwtSubject(jwt({sub: 'u'}))).toBe('u');
+    expect(SNS.jwtSubject(jwt({sub: 42}))).toBeNull();
+    expect(SNS.jwtSubject(jwt({}))).toBeNull();
+    expect(SNS.jwtSubject('a.%%%.c')).toBeNull();
+  });
+
   it('decodes a non-ASCII sub', async () => {
     await SNS.login('zoë', async () => jwt({sub: 'zoë'}));
     expect(mockNative.identify).toHaveBeenCalledTimes(1);
