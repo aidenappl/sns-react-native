@@ -1,0 +1,90 @@
+# Checks the SDK on every pull request and on main. SNS is sns.appleby.cloud
+# (not AWS SNS). Read-only: no secrets, no publishing (releases are tags,
+# made by hand).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: JS (jest, typecheck)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+
+  android:
+    # There is no Android example in the repo: a fresh React Native app (the
+    # version the SDK is tested on) installs the packed package, as an app
+    # would, and builds, which runs codegen and compiles the Kotlin stub.
+    name: Android (stub builds in a fresh app)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RN_VERSION: 0.83.10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: sdk
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Pack the SDK
+        working-directory: sdk
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Create an app
+        run: >
+          npx --yes @react-native-community/cli@20.0.2 init CheckApp
+          --version "$RN_VERSION" --directory checkapp
+          --skip-git-init --install-pods false --pm npm
+      - name: Install the SDK
+        working-directory: checkapp
+        run: >
+          npm install --no-audit --no-fund
+          "$RUNNER_TEMP"/sns-react-native-*.tgz
+      - name: Build
+        working-directory: checkapp/android
+        run: >
+          ./gradlew :app:assembleDebug --no-daemon
+          -PreactNativeArchitectures=x86_64
+
+  ios:
+    name: iOS (example app and extension, no simulator)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Xcode version
+        run: xcodebuild -version
+      - run: scripts/ios-check.sh
