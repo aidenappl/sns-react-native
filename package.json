@@ -24,10 +24,12 @@
     "!src/**/__tests__",
     "ios",
     "android",
-    "!android/build",
     "SNSReactNative.podspec",
+    "react-native.config.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!android/build",
+    "!android/.gradle"
   ],
   "scripts": {
     "test": "jest",

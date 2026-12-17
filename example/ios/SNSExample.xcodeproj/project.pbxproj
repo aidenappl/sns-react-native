@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5325446AE52B6853876A9043 /* Pods_SNSExampleNotificationService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */; };
 		55FDA082643EE18F0597F66B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4953013557C8AA49C6A2007D /* Foundation.framework */; };
 		67F80CB9DCB7395E3E5D6841 /* SNSExampleNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		99A8CD0E7E608C237469FDE5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C46A2263E8F473B81F35A68 /* AppDelegate.swift */; };
 		A8AE8C96DAFA2BB8E49C5B09 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA0C5E3EC1F2C19E456DA90 /* NotificationService.swift */; };
+		AC1B1D50CDACF78A41EFB3C0 /* libPods-SNSExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A94DE651D643918D5BF37AE /* libPods-SNSExample.a */; };
 		C93D83F9E15896E5FF0451D0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4953013557C8AA49C6A2007D /* Foundation.framework */; };
+		E4AF8E544C5AB2A3574343AE /* libPods-SNSExampleNotificationService.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 50E70EA0332267BC86C3222A /* libPods-SNSExampleNotificationService.a */; };
 		F670589AD80DD48513B66BCF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AD83383FB483C0D2FADF3AB1 /* PrivacyInfo.xcprivacy */; };
-		F74B0CB976F11FC77E80129E /* Pods_SNSExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,15 +47,15 @@
 		3BA0C5E3EC1F2C19E456DA90 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		4953013557C8AA49C6A2007D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		50AEAEAC65AFD61742227BA9 /* SNSExample.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SNSExample.entitlements; sourceTree = "<group>"; };
+		50E70EA0332267BC86C3222A /* libPods-SNSExampleNotificationService.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SNSExampleNotificationService.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		55964A531081B5A007470833 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		635A515FD3D90D545C943CC7 /* Pods-SNSExampleNotificationService.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExampleNotificationService.debug.xcconfig"; path = "Target Support Files/Pods-SNSExampleNotificationService/Pods-SNSExampleNotificationService.debug.xcconfig"; sourceTree = "<group>"; };
 		7461634F5D67DB9D736208F1 /* Pods-SNSExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExample.release.xcconfig"; path = "Target Support Files/Pods-SNSExample/Pods-SNSExample.release.xcconfig"; sourceTree = "<group>"; };
 		789077BF3B285BECEF8B94B4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SNSExample.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A94DE651D643918D5BF37AE /* libPods-SNSExample.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SNSExample.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4ACD38E78F56AFABE77FCB7 /* Pods-SNSExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SNSExample.debug.xcconfig"; path = "Target Support Files/Pods-SNSExample/Pods-SNSExample.debug.xcconfig"; sourceTree = "<group>"; };
 		AD83383FB483C0D2FADF3AB1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = ../PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BBAF580D83CC7EA5BCF872EA /* SNSExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SNSExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SNSExampleNotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6EC6D5AE6E777EA301C7E57 /* SNSExampleNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SNSExampleNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E7F951B99EA3C4F8E5907694 /* SNSExampleNotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SNSExampleNotificationService.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -66,7 +66,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				55FDA082643EE18F0597F66B /* Foundation.framework in Frameworks */,
-				5325446AE52B6853876A9043 /* Pods_SNSExampleNotificationService.framework in Frameworks */,
+				E4AF8E544C5AB2A3574343AE /* libPods-SNSExampleNotificationService.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,7 +75,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C93D83F9E15896E5FF0451D0 /* Foundation.framework in Frameworks */,
-				F74B0CB976F11FC77E80129E /* Pods_SNSExample.framework in Frameworks */,
+				AC1B1D50CDACF78A41EFB3C0 /* libPods-SNSExample.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,8 +120,8 @@
 			isa = PBXGroup;
 			children = (
 				C122F5ACE51109F47AD6EC41 /* iOS */,
-				A3C9075D14C75CA1C0DABC00 /* Pods_SNSExample.framework */,
-				CA6F15BDDB02CAB3575B871A /* Pods_SNSExampleNotificationService.framework */,
+				9A94DE651D643918D5BF37AE /* libPods-SNSExample.a */,
+				50E70EA0332267BC86C3222A /* libPods-SNSExampleNotificationService.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
