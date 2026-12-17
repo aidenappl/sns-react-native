@@ -1,0 +1,67 @@
+{
+  "name": "sns-react-native",
+  "version": "0.1.0",
+  "description": "React Native SDK for SNS (sns.appleby.cloud, appleby.cloud's push notification service; not AWS SNS).",
+  "license": "MIT",
+  "author": "Aiden Appleby",
+  "homepage": "https://github.com/aidenappl/sns-react-native#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidenappl/sns-react-native.git"
+  },
+  "bugs": "https://github.com/aidenappl/sns-react-native/issues",
+  "keywords": [
+    "react-native",
+    "push-notifications",
+    "sns.appleby.cloud"
+  ],
+  "main": "src/index.ts",
+  "react-native": "src/index.ts",
+  "types": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "!src/**/__tests__",
+    "ios",
+    "android",
+    "!android/build",
+    "SNSReactNative.podspec",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit && jest"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.80.0"
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "0.83.10",
+    "@react-native/typescript-config": "0.83.10",
+    "@types/jest": "29.5.14",
+    "@types/react": "19.2.7",
+    "jest": "29.7.0",
+    "react": "19.2.9",
+    "react-native": "0.83.10",
+    "typescript": "5.9.3"
+  },
+  "codegenConfig": {
+    "name": "RNSNSSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "cloud.appleby.sns.reactnative"
+    },
+    "ios": {
+      "modulesProvider": {
+        "SNSReactNative": "RNSNSModule"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
