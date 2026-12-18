@@ -59,7 +59,8 @@ public final class SNSRN: NSObject {
 @objc(SNSRNBridge)
 public final class SNSRNBridge: NSObject {
     public typealias Resolve = (Any?) -> Void
-    public typealias Reject = (String, String) -> Void
+    /// A code (`ERR_SNS_*`), a message, and SNS's refusal reason when it sent one.
+    public typealias Reject = (String, String, String?) -> Void
 
     @objc(configureWithAppId:apiURL:appGroup:keychainAccessGroup:resolve:reject:)
     public static func configure(appId: String, apiURL: String?, appGroup: String?, keychainAccessGroup: String?,
@@ -77,7 +78,7 @@ public final class SNSRNBridge: NSObject {
                 }
                 resolve(nil)
             case .failure(let error):
-                reject(error.code, error.message)
+                reject(error.code, error.message, error.reason)
             }
         }
     }
@@ -165,7 +166,7 @@ public final class SNSRNBridge: NSObject {
         DispatchQueue.main.async {
             guard Hub.shared.isConfigured else {
                 let error = BridgeError.notConfigured
-                return reject(error.code, error.message)
+                return reject(error.code, error.message, nil)
             }
             Task {
                 do {
@@ -173,7 +174,7 @@ public final class SNSRNBridge: NSObject {
                     resolve(value is Void ? nil : value)
                 } catch {
                     let mapped = BridgeError(error)
-                    reject(mapped.code, mapped.message)
+                    reject(mapped.code, mapped.message, mapped.reason)
                 }
             }
         }
@@ -386,10 +387,13 @@ enum EventPayload {
     }
 }
 
-/// An error as the JS promise sees it: a stable code and a message.
+/// An error as the JS promise sees it: a stable code, a message, and for a
+/// refusal SNS's reason code (`RefusalReason`, e.g. IDENTITY_TOKEN_REFUSED),
+/// which SNS only ever adds to.
 struct BridgeError: Error, Equatable {
     var code: String
     var message: String
+    var reason: String?
 
     static let notConfigured = BridgeError(code: "ERR_SNS_NOT_CONFIGURED",
                                            message: "call configure (or SNSRN.setUp with an app id) first")
@@ -398,9 +402,10 @@ struct BridgeError: Error, Equatable {
         BridgeError(code: "ERR_SNS_MISUSE", message: message)
     }
 
-    init(code: String, message: String) {
+    init(code: String, message: String, reason: String? = nil) {
         self.code = code
         self.message = message
+        self.reason = reason
     }
 
     init(_ error: Error) {
@@ -409,7 +414,8 @@ struct BridgeError: Error, Equatable {
             return
         }
         switch error {
-        case .unauthenticated(let message): self.init(code: "ERR_SNS_UNAUTHENTICATED", message: message)
+        case .unauthenticated(let message, let reason):
+            self.init(code: "ERR_SNS_UNAUTHENTICATED", message: message, reason: reason?.rawValue)
         case .keychainUnavailable:
             self.init(code: "ERR_SNS_KEYCHAIN_UNAVAILABLE", message: "the Keychain is locked (before first unlock)")
         case .unknownApp: self.init(code: "ERR_SNS_UNKNOWN_APP", message: "SNS doesn't know this app id")

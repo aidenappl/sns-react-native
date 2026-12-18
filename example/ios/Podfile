@@ -18,7 +18,7 @@ end
 # sns-swift and Connect-Swift come from git: neither is on CocoaPods trunk at
 # the versions SNS needs (sns-react-native's README, "iOS setup"). Declared
 # here, outside the targets, they serve both.
-pod 'SNS', :git => 'https://github.com/aidenappl/sns-swift.git', :commit => '1db50af6400438e33cc60af0a112d22f072bdccb'
+pod 'SNS', :git => 'https://github.com/aidenappl/sns-swift.git', :tag => 'v0.1.0'
 pod 'Connect-Swift', :git => 'https://github.com/connectrpc/connect-swift.git', :tag => '1.2.3'
 
 target 'SNSExample' do

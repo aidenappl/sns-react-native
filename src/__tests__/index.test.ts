@@ -83,6 +83,17 @@ describe('configure', () => {
     expect(error).toMatchObject({code: 'ERR_SNS_MISUSE', message: 'already configured'});
   });
 
+  it("carries SNS's refusal reason from the native error's userInfo", async () => {
+    mockNative.logout.mockRejectedValueOnce(
+      Object.assign(rejection('ERR_SNS_UNAUTHENTICATED'), {userInfo: {reason: 'INSTALL_TOKEN_INVALID'}}),
+    );
+    await expect(SNS.logout()).rejects.toMatchObject({code: 'ERR_SNS_UNAUTHENTICATED', reason: 'INSTALL_TOKEN_INVALID'});
+    mockNative.logout.mockRejectedValueOnce(Object.assign(rejection('ERR_SNS_UNAVAILABLE'), {userInfo: null}));
+    const error = await SNS.logout().catch(e => e);
+    expect(error.code).toBe('ERR_SNS_UNAVAILABLE');
+    expect(error).not.toHaveProperty('reason');
+  });
+
   it('maps an unknown native code to ERR_SNS', async () => {
     mockNative.flush.mockRejectedValueOnce(rejection('E_SOMETHING'));
     await expect(SNS.flush()).rejects.toMatchObject({code: 'ERR_SNS'});
@@ -139,6 +150,26 @@ describe('login', () => {
     expect(provider).toHaveBeenCalledTimes(2);
     expect(mockNative.identify).toHaveBeenCalledTimes(2);
     expect(mockNative.identify.mock.calls[0][0]).not.toBe(mockNative.identify.mock.calls[1][0]);
+  });
+
+  it('does not retry a refusal for a misconfigured app', async () => {
+    mockNative.identify.mockRejectedValueOnce(
+      Object.assign(rejection('ERR_SNS_UNAUTHENTICATED'), {userInfo: {reason: 'APP_MISMATCH'}}),
+    );
+    const provider = jest.fn(async () => jwt({sub: 'u'}));
+    await expect(SNS.login('u', provider)).rejects.toMatchObject({
+      code: 'ERR_SNS_UNAUTHENTICATED',
+      reason: 'APP_MISMATCH',
+    });
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries a refused identity token', async () => {
+    mockNative.identify.mockRejectedValueOnce(
+      Object.assign(rejection('ERR_SNS_UNAUTHENTICATED'), {userInfo: {reason: 'IDENTITY_TOKEN_REFUSED'}}),
+    );
+    await SNS.login('u', async () => jwt({sub: 'u'}));
+    expect(mockNative.identify).toHaveBeenCalledTimes(2);
   });
 
   it('does not retry other failures, nor a second refusal', async () => {
