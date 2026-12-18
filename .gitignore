@@ -1,0 +1,19 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+# Android
+android/build/
+android/.gradle/
+android/.cxx/
+*.iml
+local.properties
+# iOS
+build/
+DerivedData/
+xcuserdata/
+example/ios/Pods/
+example/ios/build/
+example/vendor/
+example/ios/Podfile.lock
+example/ios/.xcode.env.local
