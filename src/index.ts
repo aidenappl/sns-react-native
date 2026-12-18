@@ -83,13 +83,36 @@ export type SNSErrorCode =
   | 'ERR_SNS_REJECTED'
   | 'ERR_SNS_UNAVAILABLE';
 
+/**
+ * SNS's reason for refusing a device API call (sns-proto's SdkErrorReason),
+ * on ERR_SNS_UNAUTHENTICATED errors from SNS versions that send one. SNS only
+ * adds reasons, so expect values beyond these.
+ */
+export type RefusalReason =
+  | 'CREDENTIALS_REQUIRED'
+  | 'INSTALL_TOKEN_REQUIRED'
+  | 'INSTALL_TOKEN_INVALID'
+  | 'INSTALL_EXISTS'
+  | 'INSTALL_MISMATCH'
+  | 'APP_UNKNOWN'
+  | 'APP_MISMATCH'
+  | 'ORIGIN_REFUSED'
+  | 'IDENTITY_TOKEN_REFUSED'
+  | 'RATE_LIMITED'
+  | (string & {});
+
 export class SNSError extends Error {
   readonly code: SNSErrorCode;
+  /** SNS's refusal reason, when it sent one. */
+  readonly reason?: RefusalReason;
 
-  constructor(code: SNSErrorCode, message: string) {
+  constructor(code: SNSErrorCode, message: string, reason?: RefusalReason) {
     super(message);
     this.name = 'SNSError';
     this.code = code;
+    if (reason !== undefined) {
+      this.reason = reason;
+    }
   }
 }
 
@@ -110,11 +133,14 @@ function toSNSError(error: unknown): SNSError {
   if (error instanceof SNSError) {
     return error;
   }
-  const code = (error as {code?: unknown} | null)?.code;
+  const native = error as {code?: unknown; userInfo?: {reason?: unknown} | null} | null;
+  const code = native?.code;
+  const reason = native?.userInfo?.reason;
   const message = error instanceof Error ? error.message : String(error);
   return new SNSError(
     typeof code === 'string' && KNOWN_CODES.has(code) ? (code as SNSErrorCode) : 'ERR_SNS',
     message,
+    typeof reason === 'string' && reason !== '' ? reason : undefined,
   );
 }
 
@@ -220,11 +246,15 @@ function base64UrlDecode(input: string): string {
   return decodeURIComponent(bytes.map(b => '%' + b.toString(16).padStart(2, '0')).join(''));
 }
 
+/** Refusals a fresh identity token can't fix: the app's configuration is wrong. */
+const NOT_RETRIED: ReadonlySet<string> = new Set(['APP_UNKNOWN', 'APP_MISMATCH', 'ORIGIN_REFUSED']);
+
 /**
  * Links this install to your user, after sign-in. `getIdentityToken` asks
  * your backend for an identity token for `externalId`; its `sub` must be
- * `externalId`. A refused token (expired, already used) is retried once
- * with a fresh one.
+ * `externalId`. A refusal (an expired or used token, a lost install token) is
+ * retried once with a fresh token, unless SNS's reason says the app itself
+ * is misconfigured.
  */
 export async function login(externalId: string, getIdentityToken: IdentityTokenProvider): Promise<void> {
   if (typeof externalId !== 'string' || externalId === '') {
@@ -246,7 +276,11 @@ export async function login(externalId: string, getIdentityToken: IdentityTokenP
   try {
     await attempt();
   } catch (error) {
-    if (error instanceof SNSError && error.code === 'ERR_SNS_UNAUTHENTICATED') {
+    if (
+      error instanceof SNSError &&
+      error.code === 'ERR_SNS_UNAUTHENTICATED' &&
+      !(error.reason !== undefined && NOT_RETRIED.has(error.reason))
+    ) {
       await attempt();
       return;
     }

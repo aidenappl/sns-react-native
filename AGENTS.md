@@ -22,7 +22,7 @@ The React Native SDK for SNS: a TurboModule (New Architecture only) with a platf
 | `SNSReactNative.podspec` | iOS 15.1; depends on `SNS ~> 0.1`. Apps pin SNS and Connect-Swift from git (README "Podfile"). |
 | `android/` | The stub: `SNSModule.kt` (every call resolves, `isSupported()` false) and `SNSPackage.kt`. |
 | `react-native.config.js` | Autolinking for the Android package. |
-| `example/` | A minimal app and notification service extension (`SNSNotificationService`), autolinking this checkout. Its dependencies resolve from the root's `node_modules`. The Xcode project was generated, then integrated by `pod install`; the Podfile pins sns-swift by commit until it is tagged. |
+| `example/` | A minimal app and notification service extension (`SNSNotificationService`), autolinking this checkout. Its dependencies resolve from the root's `node_modules`. The Xcode project was generated, then integrated by `pod install`; the Podfile pins sns-swift at `v0.1.0`. |
 | `scripts/ios-check.sh` | `pod install` (prebuilt React Native core) and a generic-iOS `xcodebuild` of the example, then deletes Pods and the build output. |
 
 ## Rules
@@ -53,7 +53,9 @@ The React Native SDK for SNS: a TurboModule (New Architecture only) with a platf
   `ERR_SNS_MISUSE`.
 - **Error codes are API.** Native rejections use the `ERR_SNS_*` codes in `src/index.ts`
   (`SNSErrorCode`). A new code needs JS's `KNOWN_CODES`, the README table, and a mapping in
-  `BridgeError`.
+  `BridgeError`. SNS's refusal reason (sns-swift's `RefusalReason`) is not a code: it travels
+  as the native error's `userInfo.reason` and becomes `SNSError.reason`, an open string,
+  because SNS adds reasons.
 - **Changing the spec** (`src/NativeSNS.ts`):
   1. Run `npm run codegen` (iOS output goes to a temp dir).
   2. Update `RNSNSModule.mm`, `SNSRN.swift` and `SNSModule.kt` together.
@@ -81,4 +83,4 @@ USE_FRAMEWORKS=static scripts/ios-check.sh # when touching the podspec or the Sw
 
 - Consumers install from a git tag (`v0.1.0`, …). Tagging and any npm release are the owner's call.
 - Bump `version` in `package.json` first; the podspec reads it.
-- Once sns-swift is tagged, move the example's Podfile from the commit pin to the tag.
+- When sns-swift releases a new tag, update the README's and the example Podfile's `:tag`.

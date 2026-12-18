@@ -34,10 +34,15 @@ RCT_EXPORT_MODULE(SNSReactNative)
   [SNSRNBridge stopEvents];
 }
 
-static void (^Rejecter(RCTPromiseRejectBlock reject))(NSString *, NSString *)
+// SNS's refusal reason, when there is one, travels as the error's userInfo
+// (`error.userInfo.reason` in JS).
+static void (^Rejecter(RCTPromiseRejectBlock reject))(NSString *, NSString *, NSString *_Nullable)
 {
-  return ^(NSString *code, NSString *message) {
-    reject(code, message, nil);
+  return ^(NSString *code, NSString *message, NSString *_Nullable reason) {
+    NSError *error = reason == nil
+        ? nil
+        : [NSError errorWithDomain:@"cloud.appleby.sns" code:0 userInfo:@{@"reason" : reason}];
+    reject(code, message, error);
   };
 }
 

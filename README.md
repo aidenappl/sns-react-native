@@ -12,6 +12,7 @@ This package puts a platform-neutral JS API over it.
 | iOS 15.1+ | Supported, through sns-swift. |
 | Android | A stub. It builds, and every call resolves without doing anything: `isSupported()` is false, permission reads `"unsupported"`, the token is `null`, and no events arrive. An FCM implementation can replace it later without changing the JS API. |
 
+- sns-swift 0.1 (`v0.1.0`) underneath.
 - React Native 0.80 or later, on the New Architecture (a TurboModule). Tested on 0.83.
 - Tags are not supported yet. They will be added to the API, without breaking it, with APL-628 (SNS doesn't store tags yet).
 - MIT licensed.
@@ -205,6 +206,11 @@ The promises reject with an `SNSError`, whose `code` is one of the following:
 | `ERR_SNS_REJECTED` | SNS refused the request itself. Sending the same request again won't help. |
 | `ERR_SNS_UNAVAILABLE` | Network trouble, a timeout, or SNS overloaded. Retry later. |
 | `ERR_SNS` | Anything else. |
+
+On `ERR_SNS_UNAUTHENTICATED`, `error.reason` carries SNS's refusal reason when SNS sent one:
+`IDENTITY_TOKEN_REFUSED`, `INSTALL_TOKEN_INVALID`, `APP_MISMATCH`, and so on (sns-proto's
+`SdkErrorReason`). SNS only adds reasons, so treat an unknown one like no reason. `login` doesn't
+retry `APP_UNKNOWN`, `APP_MISMATCH` or `ORIGIN_REFUSED`: a fresh token can't fix those.
 
 Messages never contain ids or tokens.
 
